@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Sarikonda Kanishq Prem · Cybersecurity Portfolio</title>
+    <!-- cyber-futuristic, dark theme, neon blue, matrix-style grid -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #030812;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            font-family: 'Inter', sans-serif;
+            color: #d1e0ff;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 20% 40%, rgba(0,180,255,0.02) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(0,230,255,0.02) 0%, transparent 35%),
+                        repeating-linear-gradient(45deg, rgba(0,255,255,0.01) 0px, rgba(0,255,255,0.01) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 25px;
+            position: relative;
+            z-index: 5;
+        }
+
+        h1, h2, h3, h4, .cyber-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #a0f0ff;
+            text-shadow: 0 0 8px #00e0ff, 0 0 20px #005b8a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #00f7ff40;
+            padding-bottom: 12px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+            background: rgba(3, 10, 22, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid #00ffff33;
+            border-radius: 50px;
+            padding: 12px 35px;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(0, 230, 255, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #cdf0ff;
+            padding: 6px 12px;
+            border-radius: 30px;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            border: 1px solid #0ff;
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 10px #0ff;
+            color: white;
+        }
+
+        .download-resume-btn {
+            background: #0a1a2e;
+            border: 1.5px solid #0ff;
+            color: #0ff !important;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-resume-btn:hover {
+            background: #0ff;
+            color: #030812 !important;
+            box-shadow: 0 0 25px #0ff;
+        }
+
+        /* HOME - PROFILE SECTION - FIXED */
+        .home-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 45px;
+            margin: 40px 0 60px;
+        }
+
+        .profile-pic-area {
+            flex: 1 1 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pic-frame {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: #021014;
+            border: 3px solid #0ff;
+            box-shadow: 0 0 35px #0ff, inset 0 0 15px #00a6c0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pic-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .profile-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #0a1e2a, #021014);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #0ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+        }
+
+        .file-hint-badge {
+            margin-top: 12px;
+            color: #0ff;
+            font-size: 0.8rem;
+            background: rgba(0, 255, 255, 0.1);
+            padding: 6px 16px;
+            border-radius: 40px;
+            border: 1px dashed cyan;
+        }
+
+        .home-intro {
+            flex: 2 1 380px;
+        }
+
+        .home-intro h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 10px cyan;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .typing-container {
+            font-size: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 15px 0 10px;
+            color: #b5f0ff;
+        }
+
+        .static-txt {
+            font-weight: 400;
+        }
+
+        .dynamic-txt {
+            font-weight: 700;
+            color: #8afbff;
+            text-shadow: 0 0 8px cyan;
+            border-right: 3px solid cyan;
+            padding-right: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .short-bio {
+            font-size: 1.1rem;
+            margin: 20px 0;
+            background: rgba(0, 255, 255, 0.03);
+            padding: 18px 22px;
+            border-left: 6px solid #0ff;
+            border-radius: 0 20px 20px 0;
+            backdrop-filter: blur(2px);
+        }
+
+        .key-skills-mini {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0 15px;
+        }
+
+        .skill-chip {
+            background: #0a1929;
+            border: 1px solid #0ff;
+            border-radius: 30px;
+            padding: 5px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #bafaff;
+            box-shadow: 0 0 8px rgba(0,255,255,0.3);
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: #00e0ff;
+            color: #030812;
+            box-shadow: 0 0 20px #00f7ff;
+            border: 1px solid #ffffffb0;
+        }
+
+        .btn-primary:hover {
+            background: #fff;
+            box-shadow: 0 0 35px cyan;
+            color: #021014;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #0ff;
+            color: #0ff;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 18px #0ff;
+        }
+
+        /* ABOUT - EXPANDED */
+        .about-expanded {
+            background: rgba(0, 30, 45, 0.3);
+            backdrop-filter: blur(8px);
+            border: 1px solid #0ff3;
+            border-radius: 28px;
+            padding: 32px;
+            margin-bottom: 30px;
+        }
+
+        .highlight-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .highlight-item {
+            display: flex;
+            gap: 14px;
+            align-items: start;
+        }
+
+        .highlight-icon {
+            color: #0ff;
+            font-size: 1.5rem;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: baseline;
+            gap: 25px;
+            background: rgba(0, 30, 50, 0.4);
+            padding: 16px 25px;
+            border-radius: 16px;
+            border-left: 8px solid #0ff;
+            backdrop-filter: blur(10px);
+            border: 1px solid #00ffff22;
+            border-left-width: 8px;
+        }
+
+        .timeline-year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0ff;
+            min-width: 120px;
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            margin-top: 20px;
+        }
+
+        .skill-category h3 {
+            color: #0ff;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .skill-bar-item {
+            margin-bottom: 18px;
+        }
+
+        .skill-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .bar-bg {
+            height: 10px;
+            background: #021e2a;
+            border-radius: 20px;
+            border: 1px solid #00b8b0;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0ff, #00a6ff);
+            box-shadow: 0 0 12px #0ff;
+            border-radius: 20px;
+            transition: width 1s ease;
+            animation: loadBar 1.5s forwards;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            100% { width: var(--w); }
+        }
+
+        /* PROJECT CARDS */
+        .projects-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #0ff5;
+            color: #b0f0ff;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #0ff;
+            color: #030812;
+            border-color: #0ff;
+            box-shadow: 0 0 20px #0ff;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: rgba(8, 20, 36, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #00ffff40;
+            border-radius: 24px;
+            padding: 24px 20px;
+            transition: 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border-top: 2px solid #0ff;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px #00e0ff50, 0 0 0 2px #0ff;
+            border-color: #0ff;
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            color: #0ff;
+            margin-bottom: 12px;
+        }
+
+        .project-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .project-desc {
+            color: #b0d0df;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #0ff;
+            font-weight: 600;
+            margin-top: 12px;
+            border-bottom: 1px dashed cyan;
+        }
+
+        /* CREDENTIAL GRID */
+        .credential-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .credential-card {
+            background: #0a1a24;
+            border: 1px solid #0ff7;
+            border-radius: 20px;
+            padding: 22px 18px;
+            transition: 0.2s;
+            backdrop-filter: blur(8px);
+            text-align: center;
+        }
+
+        .credential-card:hover {
+            border-color: #0ff;
+            box-shadow: 0 0 25px #0ff3, 0 0 0 2px #0ff;
+            background: #02101a;
+        }
+
+        .credential-card a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .credential-card i {
+            font-size: 2.8rem;
+            color: #0ff;
+        }
+
+        .file-hint {
+            font-size: 0.8rem;
+            color: #8ae2ff;
+            background: #0ff08;
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin-top: 10px;
+            border: 1px dashed cyan;
+        }
+
+        /* EXPERIENCE */
+        .terminal-card {
+            background: #030c14;
+            border: 1px solid #0ff;
+            border-radius: 16px;
+            padding: 24px;
+            font-family: 'Inter', monospace;
+            box-shadow: inset 0 0 20px #0ff08, 0 8px 0 #00333a;
+        }
+
+        /* CONTACT - UPDATED with EmailJS and corrected info */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .contact-info {
+            flex: 1 1 260px;
+            background: rgba(0, 255, 255, 0.02);
+            padding: 28px;
+            border-radius: 28px;
+            border: 1px solid #0ff4;
+        }
+
+        .contact-form {
+            flex: 2 1 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-field {
+            background: #07131e;
+            border: 1.5px solid #0b4c5c;
+            border-radius: 12px;
+            padding: 16px 22px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.2s;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-field:focus {
+            border-color: #0ff;
+            box-shadow: 0 0 25px #0ff, inset 0 0 5px #0ff;
+            background: #02121c;
+        }
+
+        .submit-btn {
+            background: transparent;
+            border: 2px solid #0ff;
+            color: #0ff;
+            padding: 16px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            letter-spacing: 3px;
+            border-radius: 14px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 40px #0ff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 28px;
+            margin-top: 28px;
+            font-size: 2rem;
+        }
+
+        .social-links a {
+            color: #b1f5ff;
+            transition: 0.15s;
+        }
+
+        .social-links a:hover {
+            color: #0ff;
+            text-shadow: 0 0 18px cyan;
+            transform: scale(1.2);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 70px;
+            padding: 25px 0;
+            border-top: 1px solid cyan;
+            color: #8fcbdb;
+        }
+
+        .local-files-guide {
+            background: #00101a;
+            border: 2px solid #0ff;
+            border-radius: 18px;
+            padding: 20px 28px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .local-files-guide i {
+            font-size: 2.2rem;
+            color: #0ff;
+        }
+
+        .status-message {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .status-message.success {
+            display: block;
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #0f0;
+            color: #a0ffa0;
+        }
+
+        .status-message.error {
+            display: block;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #f00;
+            color: #ffa0a0;
+        }
+
+        @media (max-width: 800px) {
+            .sticky-nav { flex-direction: column; gap: 12px; }
+            .home-grid { flex-direction: column; }
+            .pic-frame { width: 220px; height: 220px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- STICKY NAVIGATION -->
+        <nav class="sticky-nav">
+            <div class="nav-links">
+                <a href="#home">🏠 Home</a>
+                <a href="#about">👤 About</a>
+                <a href="#skills">⚙️ Skills</a>
+                <a href="#projects">📁 Projects</a>
+                <a href="#experience">💼 Experience</a>
+                <a href="#credentials">📜 Certs & CV</a>
+                <a href="#contact">📧 Contact</a>
+            </div>
+            <a href="#" class="download-resume-btn" onclick="window.open('CV.pdf', '_blank'); return false;"><i class="fas fa-download"></i> CV (PDF)</a>
+        </nav>
+
+        <!-- HOME Section with Profile Image - FIXED -->
+        <section id="home" class="section" style="margin-top: 10px;">
+            <div class="home-grid">
+                <div class="profile-pic-area">
+                    <div class="pic-frame">
+                        <!-- 
+                            ⚡ PROFILE IMAGE - FIXED: 
+                            Place your friend's photo as "profile.jpg" in the same folder.
+                            The image will load automatically. If not found, a stylish placeholder appears.
+                        -->
+                        <img src="profile.jpg" alt="Sarikonda Kanishq Prem" id="profileImage" onerror="this.style.display='none'; document.getElementById('profilePlaceholder').style.display='flex';" />
+                        <div id="profilePlaceholder" class="profile-placeholder" style="display: none;">
+                            <i class="fas fa-user-secret"></i>
+                            <span style="font-size: 1rem; margin-top: 5px;">K.P</span>
+                        </div>
+                    </div>
+                    <span class="file-hint-badge"><i class="fas fa-image"></i> profile.jpg</span>
+                </div>
+                <div class="home-intro">
+                    <h1>Sarikonda Kanishq Prem</h1>
+                    <div class="typing-container">
+                        <span class="static-txt">></span>
+                        <span class="dynamic-txt" id="typewriter"></span>
+                    </div>
+                    <div class="short-bio">
+                        <i class="fas fa-shield-halved" style="color: #0ff; margin-right: 10px;"></i> 
+                        Cybersecurity enthusiast, B.Tech CSE @ LPU (2023–27). Obsessed with tech, business, geopolitics. 
+                        Building skills to become an elite Cybersecurity Analyst — proactive defender, continuous learner.
+                    </div>
+                    <div class="key-skills-mini">
+                        <span class="skill-chip"><i class="fab fa-python"></i> Python</span>
+                        <span class="skill-chip"><i class="fas fa-chart-line"></i> Data Analytics</span>
+                        <span class="skill-chip"><i class="fas fa-brain"></i> ML</span>
+                        <span class="skill-chip"><i class="fas fa-shield"></i> Security</span>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="#projects" class="btn btn-primary"><i class="fas fa-cubes"></i> View Projects</a>
+                        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION - EXPANDED -->
+        <section id="about" class="section">
+            <h2><i class="fas fa-user-astronaut"></i> About / Cyber Profile</h2>
+            <div class="about-expanded">
+                <p style="font-size: 1.2rem; margin-bottom: 25px; color: #c2fbff;">
+                <span style="color: #0ff; font-weight: 700;">Sarikonda Kanishq Prem</span> — B.Tech Computer Science Engineering, Lovely Professional University (2023–2027).
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <p><i class="fas fa-bolt" style="color: #0ff;"></i> <strong>Driven by curiosity:</strong> I don't just learn technology — I explore why it works and how it breaks. Cybersecurity is my calling because it combines analytical rigor, continuous adaptation, and real-world impact. I spend hours on capture-the-flag platforms, reading threat reports, and understanding geopolitical shifts that shape the digital battlefield.</p>
+                    
+                    <p><i class="fas fa-bullseye" style="color: #0ff;"></i> <strong>Beyond the classroom:</strong> I actively follow business strategies of tech giants, global cyber policy, and emerging threat landscapes. My goal is to bridge the gap between technical depth and strategic foresight — becoming a cybersecurity analyst who doesn't just respond to incidents but anticipates them.</p>
+                    
+                    <p><i class="fas fa-brain" style="color: #0ff;"></i> <strong>Mindset:</strong> Relentless learner, ethical hacker in the making, and believer that security is a culture, not just a toolset. I thrive in ambiguity and treat every setback as a debugging challenge.</p>
+                </div>
+                
+                <div class="highlight-list">
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><i class="fas fa-flag"></i></div>
+                        <div><strong>CTF Player</strong><br> picoCTF, TryHackMe top 8%</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><i class="fas fa-newspaper"></i></div>
+                        <div><strong>Daily briefings</strong><br> Threat intelligence, zero-days</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><i class="fas fa-handcuffs"></i></div>
+                        <div><strong>Ethics first</strong><br> Responsible disclosure advocate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h3 style="color: #0ff; margin-bottom: 20px; font-size: 1.5rem;"><i class="fas fa-history"></i> Education timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item"><span class="timeline-year">2009 – 2021</span><span class="timeline-desc">Narayana Olympiad School · Foundation</span></div>
+                    <div class="timeline-item"><span class="timeline-year">2021 – 2023</span><span class="timeline-desc">Narayana Junior College · MPC</span></div>
+                    <div class="timeline-item"><span class="timeline-year">2023 – 2027</span><span class="timeline-desc">B.Tech CSE, Lovely Professional University · Cybersecurity track</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="section">
+            <h2><i class="fas fa-code-branch"></i> Technical Arsenal</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-terminal"></i> Programming</h3>
+                    <div class="skill-bar-item"><div class="skill-bar-label"><span>C++</span><span>80%</span></div><div class="bar-bg"><div class="bar-fill" style="--w:80%; width:80%;"></div></div></div>
+                    <div class="skill-bar-item"><div class="skill-bar-label"><span>JavaScript</span><span>70%</span></div><div class="bar-bg"><div class="bar-fill" style="--w:70%; width:70%;"></div></div></div>
+                    <div class="skill-bar-item"><div class="skill-bar-label"><span>Java</span><span>75%</span></div><div class="bar-bg"><div class="bar-fill" style="--w:75%; width:75%;"></div></div></div>
+                    <div class="skill-bar-item"><div class="skill-bar-label"><span>C</span><span>80%</span></div><div class="bar-bg"><div class="bar-fill" style="--w:80%; width:80%;"></div></div></div>
+                    <div class="skill-bar-item"><div class="skill-bar-label"><span>Python</span><span>85%</span></div><div class="bar-bg"><div class="bar-fill" style="--w:85%; width:85%;"></div></div></div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-flask"></i> Frameworks & Libs</h3>
+                    <div class="skill-bar-item"><span>HTML/CSS</span><div class="bar-bg"><div class="bar-fill" style="--w:75%; width:75%;"></div></div></div>
+                    <div class="skill-bar-item"><span>Pandas/NumPy</span><div class="bar-bg"><div class="bar-fill" style="--w:80%; width:80%;"></div></div></div>
+                    <div class="skill-bar-item"><span>Seaborn/Matplotlib</span><div class="bar-bg"><div class="bar-fill" style="--w:70%; width:70%;"></div></div></div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-screwdriver-wrench"></i> Tools & Soft</h3>
+                    <div class="skill-bar-item"><span>Excel / Tableau</span><div class="bar-bg"><div class="bar-fill" style="--w:85%; width:85%;"></div></div></div>
+                    <div class="skill-bar-item"><span>Git</span><div class="bar-bg"><div class="bar-fill" style="--w:80%; width:80%;"></div></div></div>
+                    <div class="skill-bar-item"><span>Jupyter</span><div class="bar-bg"><div class="bar-fill" style="--w:80%; width:80%;"></div></div></div>
+                    <div style="margin-top: 24px;"><span class="skill-chip">Leadership</span> <span class="skill-chip">Problem Solving</span> <span class="skill-chip">Adaptability</span> <span class="skill-chip">Project Mgmt</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section">
+            <h2><i class="fas fa-shield-halved"></i> Security & Analytics Projects</h2>
+            <div class="projects-filter">
+                <span class="filter-btn active" data-filter="all">All</span>
+                <span class="filter-btn" data-filter="cyber">Cybersecurity</span>
+                <span class="filter-btn" data-filter="ml">ML/Data</span>
+                <span class="filter-btn" data-filter="dev">Dev</span>
+            </div>
+            <div class="project-grid" id="projectGrid">
+                <div class="project-card" data-category="ml"><div class="project-icon"><i class="fas fa-language"></i></div><div class="project-title">Language Detection (ML)</div><div class="project-desc">Naive Bayes classifier for multilingual text. Python, Pandas, Matplotlib.</div><a href="#" class="github-link"><i class="fab fa-github"></i> GitHub (demo)</a></div>
+                <div class="project-card" data-category="ml"><div class="project-icon"><i class="fas fa-chart-pie"></i></div><div class="project-title">COVID-19 Dashboard</div><div class="project-desc">Excel interactive dashboard, pivot charts, resource allocation analysis.</div><a href="#" class="github-link"><i class="fab fa-github"></i> GitHub</a></div>
+                <div class="project-card" data-category="cyber"><div class="project-icon"><i class="fas fa-network-wired"></i></div><div class="project-title">Network Vuln Scanner</div><div class="project-desc">Port scanner + CVE lookup (Python, scapy). Lightweight cyber tool.</div><a href="#" class="github-link"><i class="fab fa-github"></i> GitHub</a></div>
+                <div class="project-card" data-category="cyber"><div class="project-icon"><i class="fas fa-lock"></i></div><div class="project-title">Password Strength Checker</div><div class="project-desc">Entropy & pattern analysis. Real-time feedback, secure recommendations.</div><a href="#" class="github-link"><i class="fab fa-github"></i> GitHub</a></div>
+                <div class="project-card" data-category="cyber"><div class="project-icon"><i class="fas fa-terminal"></i></div><div class="project-title">Personal Cyber Toolkit</div><div class="project-desc">Linux bash scripts + automation for recon, log analysis.</div><a href="#" class="github-link"><i class="fab fa-github"></i> GitHub</a></div>
+                <div class="project-card" data-category="ml cyber"><div class="project-icon"><i class="fas fa-envelope"></i></div><div class="project-title">Phishing Email Detection</div><div class="project-desc">ML model (TF-IDF + RandomForest) to detect phishing.</div><a href="#" class="github-link"><i class="fab fa-github"></i> GitHub</a></div>
+                <div class="project-card" data-category="dev"><div class="project-icon"><i class="fas fa-code"></i></div><div class="project-title">Cyber Portfolio Website</div><div class="project-desc">This futuristic portfolio – fully responsive, neon UI.</div><a href="#" class="github-link"><i class="fab fa-github"></i> GitHub</a></div>
+            </div>
+        </section>
+
+        <!-- INTERNSHIP & EXPERIENCE -->
+        <section id="experience" class="section">
+            <h2><i class="fas fa-briefcase"></i> Experience Ops</h2>
+            <div class="terminal-card">
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <div style="flex:1; min-width: 200px;"><i class="fas fa-database" style="color: #0ff;"></i> <strong>Data Analytics Intern</strong> (Jun’25 – Jul’25)<br>SQL, Python, Power BI, Tableau, Excel dashboards.</div>
+                    <div style="flex:1; min-width: 200px;"><i class="fas fa-trophy"></i> <strong>Hackathon</strong> – Coding Ninjas<br>Participant, cybersecurity track.</div>
+                    <div style="flex:1; min-width: 200px;"><i class="fas fa-hand-holding-heart"></i> <strong>NGO Volunteer</strong> – Old Age Home<br>Tech literacy support.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS & CV SECTION - REDIRECT TO LOCAL FILES -->
+        <section id="credentials" class="section">
+            <h2><i class="fas fa-certificate"></i> Certificates & CV</h2>
+            
+            <div class="local-files-guide">
+                <i class="fas fa-folder-open"></i>
+                <div style="flex:1;">
+                    <h3 style="color: #0ff; margin-bottom: 5px;">📁 Local folder setup</h3>
+                    <p style="color: #b3ecff; margin: 0;">Place these files in the same folder as this HTML: <strong>cert1.jpg</strong>, <strong>cert2.jpg</strong>, <strong>CV.pdf</strong>. Click the cards below to open them directly.</p>
+                </div>
+            </div>
+
+            <div class="credential-grid">
+                <div class="credential-card">
+                    <a href="cert1.jpg" target="_blank">
+                        <i class="fas fa-certificate"></i>
+                        <h3>Data Analytics Essentials</h3>
+                        <p style="color: #b0f0ff;">LPU · 2025</p>
+                        <span class="file-hint"><i class="fas fa-image"></i> cert1.jpg</span>
+                    </a>
+                </div>
+                <div class="credential-card">
+                    <a href="cert2.jpg" target="_blank">
+                        <i class="fas fa-shield"></i>
+                        <h3>Python Programming</h3>
+                        <p style="color: #b0f0ff;">IIT Roorkee iHUB · 2024</p>
+                        <span class="file-hint"><i class="fas fa-image"></i> cert2.jpg</span>
+                    </a>
+                </div>
+                <div class="credential-card">
+                    <a href="CV.pdf" target="_blank">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>Curriculum Vitae</h3>
+                        <p style="color: #b0f0ff;">Sarikonda Kanishq Prem</p>
+                        <span class="file-hint"><i class="fas fa-file-pdf"></i> CV.pdf</span>
+                    </a>
+                </div>
+                <div class="credential-card">
+                    <a href="cert3.jpg" target="_blank" onclick="if(this.href.endsWith('cert3.jpg')) { alert('Place cert3.jpg in folder to open. Demo: certificate image.'); return false; }">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Responsive Web Design</h3>
+                        <p style="color: #b0f0ff;">FreeCodeCamp · 2023</p>
+                        <span class="file-hint"><i class="fas fa-image"></i> cert3.jpg</span>
+                    </a>
+                </div>
+            </div>
+            <p style="text-align: right; margin-top: 15px; color: #0ff; font-style: italic;">
+                <i class="fas fa-external-link-alt"></i> Click any card → opens full image/PDF in new tab
+            </p>
+        </section>
+
+        <!-- CONTACT SECTION - EmailJS integration with corrected info -->
+        <section id="contact" class="section">
+            <h2><i class="fas fa-paper-plane"></i> Contact Me</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <h3 style="color: #0ff;"><i class="fas fa-user-shield"></i> Sarikonda Kanishq Prem</h3>
+                        <p><i class="fas fa-envelope" style="color: #0ff;"></i> kanishqprem3545@gmail.com</p>
+                        <p><i class="fas fa-phone-alt"></i> +91 9573977077</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Hyderabad, India</p>
+                        <p><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/kanishq-prem" target="_blank" style="color: #b1f5ff;">linkedin.com/in/kanishq-prem</a></p>
+                        <p><i class="fab fa-github"></i> <a href="https://github.com/kanishqsarikonda?tab=repositories" target="_blank" style="color: #b1f5ff;">github.com/kanishqsarikonda</a></p>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/kanishqsarikonda?tab=repositories" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/kanishq-prem" target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <input type="text" id="name" placeholder="🛡️ Your name" class="input-field">
+                    <input type="email" id="email" placeholder="📧 Your email" class="input-field">
+                    <textarea rows="4" id="message" placeholder="🔐 Your message ..." class="input-field"></textarea>
+                    <button class="submit-btn" id="sendBtn"><i class="fas fa-lock-open"></i> Send encrypted</button>
+                    <div id="statusMessage" class="status-message"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-note">
+            <span>© 2025 Sarikonda Kanishq Prem — cyber vault. matrix grid active.</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize EmailJS with your public key
+        (function() {
+            emailjs.init("gPbMN64BCQiCoE68D"); // Public Key
+        })();
+
+        // Typing animation
+        const roles = ["Cybersecurity Enthusiast", "CSE Student", "Aspiring Cybersecurity Analyst", "Tech & Geopolitics Watcher"];
+        let idx = 0, charIdx = 0, isDeleting = false;
+        function typeEffect() {
+            const el = document.getElementById("typewriter");
+            if (!el) return;
+            if (idx === roles.length) idx = 0;
+            const fullText = roles[idx];
+            if (isDeleting) {
+                charIdx--;
+                if (charIdx < 0) { isDeleting = false; idx++; }
+            } else {
+                charIdx++;
+                if (charIdx === fullText.length + 1) { isDeleting = true; charIdx = fullText.length; }
+            }
+            el.textContent = fullText.substring(0, charIdx);
+            setTimeout(typeEffect, isDeleting ? 70 : 120);
+        }
+        window.addEventListener('load', typeEffect);
+
+        // Project filtering
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.project-card').forEach(card => {
+                    card.style.display = (filter === 'all' || card.dataset.category.includes(filter)) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // EmailJS contact form submission
+        document.getElementById('sendBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const statusEl = document.getElementById('statusMessage');
+            
+            // Validate
+            if (!name || !email || !message) {
+                statusEl.className = 'status-message error';
+                statusEl.textContent = '⚠️ All fields are required.';
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                statusEl.className = 'status-message error';
+                statusEl.textContent = '⚠️ Please enter a valid email address.';
+                return;
+            }
+            
+            // Prepare template parameters
+            const templateParams = {
+                from_name: name,
+                from_email: email,
+                message: message,
+                to_name: "Kanishq",
+                reply_to: email,
+                phone: "+91 9573977077",
+                email: "kanishqprem3545@gmail.com"
+            };
+            
+            // Update button state
+            const btn = this;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            statusEl.style.display = 'none';
+            
+            // Send email via EmailJS
+            emailjs.send('service_kmta78k', 'template_hb7r5nm', templateParams)
+                .then(function(response) {
+                    statusEl.className = 'status-message success';
+                    statusEl.textContent = '✅ Message sent successfully! I\'ll get back to you soon.';
+                    document.getElementById('name').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('message').value = '';
+                    btn.innerHTML = '<i class="fas fa-lock-open"></i> Send encrypted';
+                    btn.disabled = false;
+                }, function(error) {
+                    statusEl.className = 'status-message error';
+                    statusEl.textContent = '❌ Failed to send message. Please try again or email directly.';
+                    console.error('EmailJS error:', error);
+                    btn.innerHTML = '<i class="fas fa-lock-open"></i> Send encrypted';
+                    btn.disabled = false;
+                });
+        });
+
+        // Ensure profile image fallback works
+        window.addEventListener('load', function() {
+            const profileImg = document.getElementById('profileImage');
+            if (profileImg) {
+                // Check if image exists and is accessible
+                const img = new Image();
+                img.onload = function() {
+                    // Image loaded successfully
+                    profileImg.style.display = 'block';
+                    document.getElementById('profilePlaceholder').style.display = 'none';
+                };
+                img.onerror = function() {
+                    // Image failed to load
+                    profileImg.style.display = 'none';
+                    document.getElementById('profilePlaceholder').style.display = 'flex';
+                };
+                img.src = profileImg.src;
+            }
+        });
+    </script>
+</body>
+</html>
